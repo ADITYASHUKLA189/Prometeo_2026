@@ -1,0 +1,38 @@
+# Tasks
+
+- [/] Project Initialization <!-- id: 0 -->
+    - [x] Create project directory and initialize `package.json` <!-- id: 1 -->
+    - [x] Install dependencies (`express`, `mongoose`, `socket.io`, etc.) <!-- id: 2 -->
+    - [x] Setup Basic Server Structure (`server.js`, `app.js`) <!-- id: 3 -->
+- [ ] Database Setup <!-- id: 4 -->
+    - [x] Configure MongoDB connection <!-- id: 5 -->
+    - [x] Create `Incident` Model <!-- id: 6 -->
+- [ ] Core Features Implementation <!-- id: 7 -->
+    - [x] Implement Incident Reporting (POST) with De-duplication <!-- id: 8 -->
+    - [x] Implement Incident Listing (GET) <!-- id: 9 -->
+    - [x] Implement Verification & Upvotes (PATCH) <!-- id: 10 -->
+    - [x] Implement Status Updates (PATCH) <!-- id: 11 -->
+- [x] Real-Time Features <!-- id: 12 -->
+    - [x] Setup Socket.IO integration <!-- id: 13 -->
+    - [x] Emit events on creation and updates <!-- id: 14 -->
+- [x] Verification <!-- id: 15 -->
+    - [x] Test endpoints manually <!-- id: 16 -->
+- [x] Frontend Initialization <!-- id: 17 -->
+    - [x] Create frontend directory and `package.json` <!-- id: 18 -->
+    - [x] Setup folder structure (`src/pages`, `src/services`, etc.) <!-- id: 19 -->
+- [ ] Frontend Core Logic <!-- id: 20 -->
+    - [x] Implement API Service (`src/services/api.js`) <!-- id: 21 -->
+    - [x] Setup Socket.IO Client (`src/socket/socket.js`) <!-- id: 22 -->
+- [ ] Frontend Components <!-- id: 23 -->
+    - [x] Create `ReportIncidentForm` component <!-- id: 24 -->
+    - [x] Create `IncidentList` component <!-- id: 25 -->
+    - [x] Create `IncidentItem` component (upvote/status) <!-- id: 26 -->
+    - [x] Assemble `App.jsx` <!-- id: 27 -->
+- [x] Integration Review <!-- id: 28 -->
+    - [x] Verify API & Socket contracts <!-- id: 29 -->
+    - [x] Create Frontend README <!-- id: 30 -->
+- [x] Project Wrap-up <!-- id: 31 -->
+    - [x] Create Demo Script <!-- id: 32 -->
+- [x] Deployment <!-- id: 33 -->
+    - [x] Create Frontend Deployment Config (`vercel.json` / `netlify.toml`) <!-- id: 34 -->
+    - [x] Create Master Deployment Guide (`DEPLOYMENT.md`) <!-- id: 35 -->

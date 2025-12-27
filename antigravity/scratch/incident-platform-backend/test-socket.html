@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket.IO Test Client</title>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f0f0f0; }
+        #events { background: white; padding: 20px; border: 1px solid #ccc; max-height: 400px; overflow-y: auto; }
+        .log-new { color: green; }
+        .log-update { color: blue; }
+        .log-status { color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h2>Socket.IO Real-Time Event Log</h2>
+    <p>Status: <span id="status">Disconnected</span></p>
+    <div id="events"></div>
+
+    <script>
+        // Connect to localhost:5000
+        const socket = io('http://localhost:5000');
+        const eventsDiv = document.getElementById('events');
+        const statusSpan = document.getElementById('status');
+
+        const log = (msg, type) => {
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            eventsDiv.prepend(div);
+        };
+
+        socket.on('connect', () => {
+            statusSpan.textContent = 'Connected (' + socket.id + ')';
+            statusSpan.style.color = 'green';
+            log('Connected to server', 'log-status');
+        });
+
+        socket.on('disconnect', () => {
+            statusSpan.textContent = 'Disconnected';
+            statusSpan.style.color = 'red';
+            log('Disconnected from server', 'log-status');
+        });
+
+        // Event: Incident Created
+        socket.on('incident:new', (data) => {
+            console.log('New Incident:', data);
+            log(`NEW INCIDENT: ${data.type} - ${data.description} (ID: ${data._id})`, 'log-new');
+        });
+
+        // Event: Incident Updated (Upvote or Status Change)
+        socket.on('incident:updated', (data) => {
+            console.log('Incident Updated:', data);
+            const updateType = data.status === 'verified' ? 'STATUS UPDATE' : 'UPVOTE';
+            log(`UPDATE: ${data.type} is now ${data.status} with ${data.upvotes} upvotes`, 'log-update');
+        });
+    </script>
+</body>
+</html>

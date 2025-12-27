@@ -1,0 +1,22 @@
+# Tasks
+
+- [/] Project Initialization <!-- id: 0 -->
+    - [x] Create project directory and initialize [package.json](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/incident-platform-backend/package.json) <!-- id: 1 -->
+    - [x] Install dependencies (`express`, `mongoose`, `socket.io`, etc.) <!-- id: 2 -->
+    - [x] Setup Basic Server Structure ([server.js](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/incident-platform-backend/src/server.js), [app.js](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/incident-platform-backend/src/app.js)) <!-- id: 3 -->
+- [ ] Database Setup <!-- id: 4 -->
+    - [x] Configure MongoDB connection <!-- id: 5 -->
+    - [x] Create [Incident](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/incident-platform-backend/src/controllers/incidentController.js#51-60) Model <!-- id: 6 -->
+- [ ] Core Features Implementation <!-- id: 7 -->
+    - [x] Implement Incident Reporting (POST) with De-duplication <!-- id: 8 -->
+    - [x] Implement Incident Listing (GET) <!-- id: 9 -->
+    - [x] Implement Verification & Upvotes (PATCH) <!-- id: 10 -->
+    - [x] Implement Status Updates (PATCH) <!-- id: 11 -->
+- [x] Real-Time Features <!-- id: 12 -->
+    - [x] Setup Socket.IO integration <!-- id: 13 -->
+    - [x] Emit events on creation and updates <!-- id: 14 -->
+- [x] Verification <!-- id: 15 -->
+    - [x] Test endpoints manually <!-- id: 16 -->
+- [x] Frontend Initialization <!-- id: 17 -->
+    - [x] Create frontend directory and [package.json](file:///C:/Users/Lenovo/.gemini/antigravity/scratch/incident-platform-backend/package.json) <!-- id: 18 -->
+    - [x] Setup folder structure (`src/pages`, `src/services`, etc.) <!-- id: 19 -->
